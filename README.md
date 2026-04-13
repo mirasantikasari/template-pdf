@@ -15,6 +15,10 @@ Folder ini berisi template HTML 1-file (CSS inline + assets lokal) untuk dibuat 
 
 Semua template sengaja dibuat sederhana: konten tinggal diganti langsung di HTML.
 
+- Untuk memastikan layout tidak berubah, setiap template sudah punya marker:
+  - `<!-- CONTENT_START:... -->` dan `<!-- CONTENT_END:... -->`
+- Saat mengisi dengan AI (Claude), instruksikan untuk **hanya mengubah isi di antara marker** dan tidak mengubah bagian lain.
+
 - `template-konten-01.html`: isi area putih di `<section class="content">...</section>`
 - `template-konten-02.html`:  
   - teks di `<div class="text">...</div>`  
@@ -82,6 +86,7 @@ Bisa dipakai sebagai “preset” dengan cara:
 Gunakan template HTML di folder ini untuk membuat halaman PDF.
 Aturan:
 - Jangan ubah posisi background & logo (hanya ganti isi konten).
+- WAJIB: Jangan ubah apapun di luar marker `CONTENT_START/CONTENT_END`.
 - Isi konten hanya di area yang disediakan (section/div content).
 - Output selalu HTML final yang siap diprint ke PDF.
 File yang digunakan:
@@ -100,4 +105,3 @@ Konten kiri: gambar (pakai URL ini: ...).
 Konten kanan: judul + 3 paragraf.
 Kembalikan hasil sebagai HTML lengkap (1 file), tetap memakai struktur template.
 ```
-
